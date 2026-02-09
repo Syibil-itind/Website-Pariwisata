@@ -1,0 +1,102 @@
+﻿
+> web_pariwisata@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 1776 modules transformed.
+node.exe : 
+[31mÔ£ù[39m Build 
+failed in 10.10s
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo      
+        : NotSpecified  
+  : ([31mÔ£ù[39m Bu   
+ ild failed in 10.10    
+s:String) [], Remot    
+eException
+    + FullyQualifiedErr 
+   orId : NativeComman  
+  dError
+ 
+[31merror during build:
+[31msrc/pages/Gallery.j
+sx (2:9): 
+"galleryItems" is not 
+exported by 
+"src/data/data.js", 
+imported by "src/pages/G
+allery.jsx".[31m
+file: [36mD:/web_pariwi
+sata/src/pages/Gallery.j
+sx:2:9[31m
+[33m
+1: import React, { 
+useState } from 'react';
+2: import { 
+galleryItems } from 
+'../data/data';
+            ^
+3: import { Image, X } 
+from 'lucide-react';
+[31m
+    at getRollupError (f
+ile:///D:/web_pariwisata
+/node_modules/rollup/dis
+t/es/shared/parseAst.js:
+402:41)
+    at error (file:///D:
+/web_pariwisata/node_mod
+ules/rollup/dist/es/shar
+ed/parseAst.js:398:42)
+    at Module.error (fil
+e:///D:/web_pariwisata/n
+ode_modules/rollup/dist/
+es/shared/node-entry.js:
+17040:16)
+    at 
+Module.traceVariable (fi
+le:///D:/web_pariwisata/
+node_modules/rollup/dist
+/es/shared/node-entry.js
+:17452:29)
+    at ModuleScope.findV
+ariable (file:///D:/web_
+pariwisata/node_modules/
+rollup/dist/es/shared/no
+de-entry.js:15070:39)
+    at ReturnValueScope.
+findVariable (file:///D:
+/web_pariwisata/node_mod
+ules/rollup/dist/es/shar
+ed/node-entry.js:5673:38
+)
+    at FunctionBodyScope
+.findVariable (file:///D
+:/web_pariwisata/node_mo
+dules/rollup/dist/es/sha
+red/node-entry.js:5673:3
+8)
+    at Identifier.bind (
+file:///D:/web_pariwisat
+a/node_modules/rollup/di
+st/es/shared/node-entry.
+js:5447:40)
+    at ConditionalExpres
+sion.bind (file:///D:/we
+b_pariwisata/node_module
+s/rollup/dist/es/shared/
+node-entry.js:2829:23)
+    at 
+VariableDeclarator.bind 
+(file:///D:/web_pariwisa
+ta/node_modules/rollup/d
+ist/es/shared/node-entry
+.js:2829:23)[39m
