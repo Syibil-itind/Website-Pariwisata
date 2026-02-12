@@ -30,7 +30,7 @@ const Home = () => {
         },
         {
             id: 3,
-            image: "/src/assets/Teluk-Rusa.png",
+            image: "/src/assets/aj.png",
             title: "PESONA TELUK RUSA",
             subtitle: "ALAM MEMUKAU",
             desc: "Teluk tenang yang dikelilingi perbukitan hijau, tempat sempurna untuk menikmati ketenangan alam."
