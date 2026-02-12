@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #059669;
+  /* Emerald 600 */
+  --color-secondary: #0D9488;
+  /* Teal 600 */
+  --color-accent: #F59E0B;
+  /* Amber 500 */
+  --color-dark: #1F2937;
+  /* Gray 800 */
+  --color-light: #F3F4F6;
+  /* Gray 100 */
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold text-gray-800;
+  }
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+@layer utilities {
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 1s ease-out forwards;
+  }
+
+  .animate-fade-in-up-slow {
+    animation: fade-in-up 2s ease-out forwards;
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  @keyframes pop-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(40px) scale(0.9);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-pop-in-up {
+    animation: pop-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}

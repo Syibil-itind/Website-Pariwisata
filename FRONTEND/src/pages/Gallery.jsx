@@ -18,17 +18,16 @@ const Gallery = () => {
                 {/* Hero Section (Video/Slider) */}
                 <div className="relative h-[400px] rounded-3xl overflow-hidden mb-16 shadow-2xl group">
                     <div className="absolute inset-0 bg-black/40 z-10 transition-opacity duration-500 group-hover:bg-black/30"></div>
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover transform scale-105"
-                        poster="https://images.unsplash.com/photo-1596402115935-46fd683cb3b6?auto=format&fit=crop&q=80&w=1200"
-                    >
-                        <source src="https://videos.pexels.com/video-files/4205563/4205563-uhd_2560_1440_25fps.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
+                    <div className="absolute inset-0 w-full h-full">
+                        <iframe
+                            className="w-full h-full object-cover pointer-events-none scale-150"
+                            src="https://www.youtube.com/embed/zabuaDNgnyM?autoplay=1&mute=1&controls=0&loop=1&playlist=zabuaDNgnyM&showinfo=0&rel=0&iv_load_policy=3&disablekb=1"
+                            title="Nias Selatan Video"
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        ></iframe>
+                    </div>
 
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4">
                         <div className="animate-fade-in-up">
@@ -164,11 +163,25 @@ const Gallery = () => {
 
                     <div className="max-w-5xl w-full max-h-[90vh] flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-2xl">
                         <div className="md:w-2/3 bg-black flex items-center justify-center relative h-[50vh] md:h-auto">
-                            <img
-                                src={selectedImage.image}
-                                alt={selectedImage.title}
-                                className="max-w-full max-h-full object-contain"
-                            />
+                            {selectedImage.type === 'video' && selectedImage.videoUrl ? (
+                                <iframe
+                                    width="100%"
+                                    height="100%"
+                                    src={`${selectedImage.videoUrl}${selectedImage.videoUrl.includes('?') ? '&' : '?'}autoplay=1&mute=1`}
+                                    title={selectedImage.title}
+                                    frameBorder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                    className="w-full h-full object-cover"
+                                    style={{ pointerEvents: 'auto' }}
+                                ></iframe>
+                            ) : (
+                                <img
+                                    src={selectedImage.image}
+                                    alt={selectedImage.title}
+                                    className="max-w-full max-h-full object-contain"
+                                />
+                            )}
                         </div>
                         <div className="md:w-1/3 p-8 flex flex-col justify-center bg-white">
                             <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full w-max mb-4">

@@ -10,7 +10,7 @@ export const tourismSpots = [
         lat: -6.7596,
         lng: 107.6098,
         description: "Gunung berapi aktif yang terkenal dengan kawahnya yang menyerupai perahu terbalik. Menawarkan pemandangan panoramik dan sumber air panas belerang.",
-        image: "https://images.unsplash.com/photo-1542856391-724395e92150?auto=format&fit=crop&q=80&w=1000",
+        image: "Teluk-Rusa.png",
         googleMapsUrl: "https://goo.gl/maps/example1"
     },
     {
@@ -363,70 +363,71 @@ export const organizationTeam = [
     }
 ];
 
-export const galleryItems = [
-    {
-        id: 1,
-        title: "Lompat Batu (Hombo Batu)",
-        category: "Budaya",
-        image: "https://images.unsplash.com/photo-1596402115935-46fd683cb3b6?auto=format&fit=crop&q=80&w=800",
-        description: "Tradisi lompat batu yang legendaris di desa Bawomataluo, simbol kedewasaan pria Nias."
-    },
-    {
-        id: 2,
-        title: "Tari Perang (Fataele)",
-        category: "Tari",
-        image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=800",
-        description: "Tarian perang tradisional yang penuh semangat, menampilkan ketangkasan para ksatria."
-    },
-    {
-        id: 3,
-        title: "Pantai Sorake",
-        category: "Pantai",
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800",
-        description: "Surga selancar kelas dunia dengan ombak yang menantang di Teluk Dalam."
-    },
-    {
-        id: 4,
-        title: "Baju Adat Nias",
-        category: "Baju Adat",
-        image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&q=80&w=800",
-        description: "Busana tradisional dengan warna dominan kuning, merah, dan hitam yang melambangkan kejayaan."
-    },
-    {
-        id: 5,
-        title: "Kuliner Babae",
-        category: "Makanan",
-        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800",
-        description: "Masakan khas tradisional yang kaya rempah dan memiliki cita rasa unik."
-    },
-    {
-        id: 6,
-        title: "Desa Adat Bawomataluo",
-        category: "Budaya",
-        image: "https://images.unsplash.com/photo-1589308153303-3fa829469e34?auto=format&fit=crop&q=80&w=800",
-        description: "Desa adat di atas bukit dengan deretan Omo Hada (rumah adat) yang megah."
-    },
-    {
-        id: 7,
-        title: "Tari Maena",
-        category: "Tari",
-        image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800",
-        description: "Tarian masal yang melambangkan kebersamaan dan kegembiraan masyarakat Nias."
-    },
-    {
-        id: 8,
-        title: "Pantai Lagundri",
-        category: "Pantai",
-        image: "https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?auto=format&fit=crop&q=80&w=800",
-        description: "Pantai indah yang bersebelahan dengan Sorake, cocok untuk bersantai dan menikmati matahari terbenam."
-    },
-    {
-        id: 9,
-        title: "Ikan Bakar Nias",
-        category: "Makanan",
-        image: "https://images.unsplash.com/photo-1519708227418-c8fd9a3a1b7e?auto=format&fit=crop&q=80&w=800",
-        description: "Sajian laut segar yang dibakar dengan bumbu istimewa khas pesisir."
-    }
+export const galleryItems = [{
+    id: 1,
+    title: "Lompat Batu (Hombo Batu)",
+    category: "Budaya",
+    image: "https://images.unsplash.com/photo-1596402115935-46fd683cb3b6?auto=format&fit=crop&q=80&w=800",
+    description: "Tradisi lompat batu yang legendaris di desa Bawomataluo, simbol kedewasaan pria Nias.",
+    type: "video",
+    videoUrl: "https://www.youtube.com/embed/LXb3EKWsInQ?si=9eKJ26ocdbTdFZSd?autoplay=1&mute=1&controls=0&loop=1&playlist=zabuaDNgnyM&showinfo=0&rel=0&iv_load_policy=3&disablekb=1"
+},
+{
+    id: 2,
+    title: "Tari Perang (Fataele)",
+    category: "Tari",
+    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=800",
+    description: "Tarian perang tradisional yang penuh semangat, menampilkan ketangkasan para ksatria."
+},
+{
+    id: 3,
+    title: "Pantai Sorake",
+    category: "Pantai",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800",
+    description: "Surga selancar kelas dunia dengan ombak yang menantang di Teluk Dalam."
+},
+{
+    id: 4,
+    title: "Baju Adat Nias",
+    category: "Baju Adat",
+    image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&q=80&w=800",
+    description: "Busana tradisional dengan warna dominan kuning, merah, dan hitam yang melambangkan kejayaan."
+},
+{
+    id: 5,
+    title: "Kuliner Babae",
+    category: "Makanan",
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800",
+    description: "Masakan khas tradisional yang kaya rempah dan memiliki cita rasa unik."
+},
+{
+    id: 6,
+    title: "Desa Adat Bawomataluo",
+    category: "Budaya",
+    image: "https://images.unsplash.com/photo-1589308153303-3fa829469e34?auto=format&fit=crop&q=80&w=800",
+    description: "Desa adat di atas bukit dengan deretan Omo Hada (rumah adat) yang megah."
+},
+{
+    id: 7,
+    title: "Tari Maena",
+    category: "Tari",
+    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800",
+    description: "Tarian masal yang melambangkan kebersamaan dan kegembiraan masyarakat Nias."
+},
+{
+    id: 8,
+    title: "Pantai Lagundri",
+    category: "Pantai",
+    image: "https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?auto=format&fit=crop&q=80&w=800",
+    description: "Pantai indah yang bersebelahan dengan Sorake, cocok untuk bersantai dan menikmati matahari terbenam."
+},
+{
+    id: 9,
+    title: "Ikan Bakar Nias",
+    category: "Makanan",
+    image: "https://images.unsplash.com/photo-1519708227418-c8fd9a3a1b7e?auto=format&fit=crop&q=80&w=800",
+    description: "Sajian laut segar yang dibakar dengan bumbu istimewa khas pesisir."
+}
 ];
 
 export const hotelPromos = [
@@ -648,7 +649,7 @@ export const divisions = {
             "Monitoring dan evaluasi kondisi objek wisata",
             "Penerapan standar CHSE di destinasi"
         ],
-        image: "https://images.unsplash.com/photo-1596402115935-46fd683cb3b6?auto=format&fit=crop&q=80&w=1000"
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1000"
     },
     pemasaran: {
         title: "Bidang Pemasaran",

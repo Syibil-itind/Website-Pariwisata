@@ -11,7 +11,7 @@ const Pejabat = () => {
                     className="absolute inset-0 bg-cover bg-center bg-fixed"
                     style={{ backgroundImage: "url('/src/assets/hero-bg.png')" }}
                 ></div>
-                <div className="absolute inset-0 bg-emerald-900/80"></div>
+                <div className="absolute inset-0 bg-black/60"></div>
 
                 {/* Decorative Elements */}
                 <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-white/30 to-transparent"></div>

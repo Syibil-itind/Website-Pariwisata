@@ -13,7 +13,7 @@ const Event = () => {
                     className="absolute inset-0 bg-cover bg-center bg-fixed"
                     style={{ backgroundImage: "url('/src/assets/hero-bg.png')" }}
                 ></div>
-                <div className="absolute inset-0 bg-emerald-900/80"></div>
+                <div className="absolute inset-0 bg-black/60"></div>
 
                 {/* Decorative Pattern */}
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] bg-[length:40px_40px]"></div>

@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Map, MapPin, Calendar, Search } from 'lucide-react';
+import { Map, Calendar, ArrowRight, Search, Menu, X, ChevronRight, MapPin } from 'lucide-react';
+import background from '../assets/background hijau muda.jpg';
 import { tourismSpots, culinarySpots, news } from '../data/data';
+import Footer from '../components/Footer';
 
 const Home = () => {
     // Get featured items (just taking first 3 for demo)
@@ -21,7 +23,7 @@ const Home = () => {
         },
         {
             id: 2,
-            image: "/src/assets/Pulau-Tello.png",
+            image: "/src/assets/background.jpg",
             title: "KEINDAHAN PULAU TELLO",
             subtitle: "SURGA TROPIS",
             desc: "Gugusan pulau eksotis dengan pasir putih dan air jernih yang memanjakan mata."
@@ -58,77 +60,118 @@ const Home = () => {
         item.summary.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    return (
-        <div className="flex flex-col">
-            {/* Hero Section with Parallax Carousel */}
-            <div className="relative h-screen overflow-hidden">
-                {heroSlides.map((slide, index) => (
-                    <div
-                        key={slide.id}
-                        className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'
-                            }`}
-                    >
-                        {/* Parallax Background */}
-                        <div
-                            className="absolute inset-0 bg-fixed bg-center bg-cover"
-                            style={{
-                                backgroundImage: `url('${slide.image}')`,
-                            }}
-                        >
-                            <div className="absolute inset-0 bg-black/50"></div>
-                        </div>
-                    </div>
-                ))}
+    // Scroll Animation State
+    const [isNewsVisible, setIsNewsVisible] = React.useState(false);
+    const newsSectionRef = React.useRef(null);
 
-                <div className="relative z-10 h-full flex items-center justify-center text-center px-4">
-                    <div className="max-w-5xl mx-auto space-y-6 animate-fade-in-up">
-                        <h1 className="text-4xl sm:text-7xl font-bold text-white tracking-tight drop-shadow-lg">
-                            Portal Resmi <br />
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-400 to-cyan-300">
-                                DISBUDPARPORA
-                            </span> <br />
-                            <span className="text-2xl sm:text-4xl font-light text-white">
-                                {heroSlides[currentSlide].subtitle}
-                            </span>
-                        </h1>
-                        <div className="space-y-4">
-                            <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-wide">
-                                {heroSlides[currentSlide].title}
-                            </h2>
-                            <p className="text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed drop-shadow-md font-light">
-                                "{heroSlides[currentSlide].desc}"
-                            </p>
-                        </div>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-                            <Link
-                                to="/map"
-                                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-emerald-600 rounded-full hover:bg-emerald-500 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-emerald-500/50"
+    React.useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsNewsVisible(true);
+                    observer.disconnect(); // Only animate once
+                }
+            },
+            { threshold: 0.1 }
+        );
+
+        if (newsSectionRef.current) {
+            observer.observe(newsSectionRef.current);
+        }
+
+        return () => {
+            if (newsSectionRef.current) {
+                observer.unobserve(newsSectionRef.current);
+            }
+        };
+    }, []);
+
+    return (
+        <div className="flex flex-col h-full overflow-y-scroll snap-y snap-mandatory scroll-smooth">
+            {/* Hero Section with Curved Split Layout */}
+            <div className="relative h-screen w-full shrink-0 snap-start overflow-hidden flex font-['Poppins']">
+                {/* Background Carousel (Left/Main Part) */}
+                <div className="absolute inset-0 w-full h-full">
+                    {heroSlides.map((slide, index) => (
+                        <div
+                            key={slide.id}
+                            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'
+                                }`}
+                        >
+                            <div
+                                className="absolute inset-0 bg-cover bg-center"
+                                style={{
+                                    backgroundImage: `url('${slide.image}')`,
+                                }}
                             >
-                                <Map className="w-5 h-5 mr-2" />
-                                Mulai Petualangan
-                            </Link>
+                                {/* Overlay to darken image slightly for better contrast if needed, but keeping it mostly clear for the "view" */}
+                                <div className="absolute inset-0 bg-black/10"></div>
+                            </div>
                         </div>
-                    </div>
+                    ))}
                 </div>
 
-                {/* Carousel Controls */}
+                {/* Curved White Overlay (Right Side) */}
+                <div className="absolute top-0 right-0 bottom-0 w-full md:w-[45%] bg-white z-10 hidden md:flex items-center justify-center pointer-events-none">
+                    {/* The Curve Shape (SVG) */}
+                    <div className="absolute top-0 bottom-0 -left-[150px] w-[151px] h-full bg-transparent overflow-hidden pointer-events-none text-white">
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full fill-current transform scale-x-[-1]">
+                            <path d="M0 0 C 50 20 50 80 0 100 V 0 Z" />
+                        </svg>
+                    </div>
+                </div>
+                {/* Mobile Overlay (Gradient) - Keeps text readable on mobile without the complex curve */}
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent md:hidden z-10"></div>
 
-                {/* Carousel Indicators */}
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex space-x-3 z-20">
-                    {heroSlides.map((_, index) => (
-                        <button
-                            key={index}
-                            onClick={() => setCurrentSlide(index)}
-                            className={`w-3 h-3 rounded-full transition-all duration-300 cursor-pointer ${index === currentSlide ? 'bg-emerald-500 w-8' : 'bg-white/50 hover:bg-white'
-                                }`}
-                        />
-                    ))}
+
+                {/* Content Area */}
+                <div className="relative z-20 w-full h-full flex flex-col md:flex-row">
+                    {/* Left Spacer (Desktop) */}
+                    <div className="hidden md:block w-[55%] h-full"></div>
+
+                    {/* Right Content (Desktop & Mobile) */}
+                    <div className="w-full md:w-[45%] h-full flex items-center justify-center p-8 md:p-12">
+                        <div className="text-center md:text-left space-y-4 max-w-lg mt-32 md:mt-0 animate-fade-in-up">
+                            <h2 className="text-2xl md:text-3xl font-medium tracking-widest text-gray-500 uppercase">
+                                Welcome to
+                            </h2>
+                            <h1 className="text-6xl md:text-8xl font-script text-emerald-600 leading-tight">
+                                Nias Selatan
+                            </h1>
+                            <p className="text-gray-600 text-lg md:text-xl leading-relaxed mt-4 font-light">
+                                {heroSlides[currentSlide].desc}
+                            </p>
+
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mt-8">
+                                <Link
+                                    to="/map"
+                                    className="px-8 py-3 rounded-full bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-700 hover:scale-105 transition-all duration-300"
+                                >
+                                    Jelajahi Sekarang
+                                </Link>
+                            </div>
+                            {/* Slide Indicators (moved here for right-side alignment on desktop) */}
+                            <div className="flex gap-2 justify-center md:justify-start mt-8">
+                                {heroSlides.map((_, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => setCurrentSlide(index)}
+                                        className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? 'bg-emerald-500 w-8' : 'bg-gray-300 w-2 hover:bg-gray-400'}`}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* News Section (Moved to First Position) */}
-            <section className="py-20 bg-gray-50">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="py-20 relative bg-cover bg-center bg-fixed w-full shrink-0 snap-start" style={{ backgroundImage: `url(${background})` }}>
+                {/* Gradient Overlay for Fade Effect */}
+                <div className="absolute inset-0 bg-gradient-to-b from-gray-50 via-white/80 to-transparent"></div>
+
+                <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-1000 ease-out transform ${isNewsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
+                    } animate-fade-in-up-slow`} ref={newsSectionRef}>
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold text-gray-900">Berita & Acara</h2>
                         <p className="mt-4 text-gray-600">Pembaruan terkini dari sekitar Nias Selatan</p>
@@ -150,8 +193,12 @@ const Home = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {filteredNews.length > 0 ? (
-                            filteredNews.map((item) => (
-                                <article key={item.id} className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
+                            filteredNews.map((item, index) => (
+                                <article
+                                    key={item.id}
+                                    className={`bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-all duration-500 border border-gray-100 flex flex-col h-full transform opacity-0 ${isNewsVisible ? 'animate-pop-in-up' : ''}`}
+                                    style={{ animationDelay: `${index * 0.2}s` }}
+                                >
                                     <div className="h-48 overflow-hidden relative">
                                         <img
                                             src={item.image}
@@ -187,14 +234,14 @@ const Home = () => {
             </section>
 
             {/* Featured Tourism Spots */}
-            <section className="py-20 bg-white">
+            <section className="py-20 bg-slate-900 w-full shrink-0 snap-start">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-end mb-12">
                         <div>
-                            <h2 className="text-3xl font-bold text-gray-900">Destinasi Populer</h2>
-                            <p className="mt-2 text-gray-600">Tempat wajib dikunjungi yang dikurasi khusus untuk Anda</p>
+                            <h2 className="text-3xl font-bold text-white">Destinasi Populer</h2>
+                            <p className="mt-2 text-gray-200">Tempat wajib dikunjungi yang dikurasi khusus untuk Anda</p>
                         </div>
-                        <Link to="/map" className="hidden sm:inline-flex items-center text-primary font-semibold hover:text-green-700">
+                        <Link to="/map" className="hidden sm:inline-flex items-center text-emerald-300 font-semibold hover:text-emerald-200">
                             Lihat Semua <ArrowRight className="ml-2 w-4 h-4" />
                         </Link>
                     </div>
@@ -238,7 +285,7 @@ const Home = () => {
             </section>
 
             {/* Stats / Info Section */}
-            <section className="py-20 relative bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('/src/assets/hero-bg.png')" }}>
+            <section className="py-20 relative bg-cover bg-center bg-fixed w-full shrink-0 snap-start" style={{ backgroundImage: "url('/src/assets/hero-bg.png')" }}>
                 <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -263,7 +310,7 @@ const Home = () => {
             </section>
 
             {/* Culinary Highlights */}
-            <section className="py-20 bg-gray-50">
+            <section className="py-20 bg-gray-50 w-full shrink-0 snap-start">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl font-bold text-gray-900">Cita Rasa PESONA NISEL</h2>
@@ -299,6 +346,10 @@ const Home = () => {
                     </div>
                 </div>
             </section>
+            {/* Footer Section for Home (Snap Wrapper) */}
+            <div className="w-full shrink-0 snap-start">
+                <Footer />
+            </div>
         </div>
     );
 };
